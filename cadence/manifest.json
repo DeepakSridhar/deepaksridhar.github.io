@@ -1,0 +1,18 @@
+{
+  "name": "Cadence — Travel Companion",
+  "short_name": "Cadence",
+  "description": "Packed layover & weekend getaway itinerary planner tailored for car-free public transport, hiking trails, scenic viewpoints, and smart hotel stays.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#0F5A4A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/zurich.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
