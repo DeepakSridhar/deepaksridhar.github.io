@@ -18,6 +18,19 @@ const STORAGE_KEY = 'cadence_travel_state_v9';
 
 let activeLeafletMap = null;
 let dragSourceIdx = null;
+let deferredInstallPrompt = null;
+
+// Register offline Service Worker for Android PWA installability
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
 
 function cloneTrips() {
   return JSON.parse(JSON.stringify(TRIPS));
@@ -881,6 +894,7 @@ function renderKit(trip, day, schedule, fuelSummary) {
         <p class="page-desc">Keep your layover checklist ticked off, export offline copies, or review how this prototype evolves into your Android app.</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary" id="installPwaBtn">Install Android App</button>
         <button class="btn-secondary" id="printPlanBtn">Print / Save PDF</button>
         <button class="btn-primary" id="downloadMdBtn">Download Markdown</button>
       </div>
@@ -1549,6 +1563,20 @@ function bindDynamicHandlers(trip, day, schedule, fuelSummary) {
   });
 
   const mdContent = buildMarkdownExport(trip, schedule, day.label, state.carFree, fuelSummary);
+  const installBtn = document.getElementById('installPwaBtn');
+  if (installBtn) {
+    installBtn.onclick = async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        toast(choice.outcome === 'accepted' ? 'Installing Cadence!' : 'Install dismissed');
+        deferredInstallPrompt = null;
+      } else {
+        toast('On Android Chrome: tap ⋮ → Install app / Add to Home screen');
+      }
+    };
+  }
+
   const printBtn = document.getElementById('printPlanBtn');
   if (printBtn) printBtn.onclick = () => window.print();
 
