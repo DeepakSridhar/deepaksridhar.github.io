@@ -22,7 +22,7 @@ I am a fifth year PhD candidate at UC San Diego specializing in Computer Vision,
 During my PhD, I have developed an efficient diffusion model framework ([project page](https://deepaksridhar.github.io/factorgraphdiffusion.github.io/), NeurIPS’24), explored efficient prompting techniques ([project page](https://deepaksridhar.github.io/promptsliders.github.io/) ECCV’24, [project page](https://deepaksridhar.github.io/dmp.github.io/) NeurIPS'26) and worked on efficient video reasoning ([project page](https://deepaksridhar.github.io/vreason.github.io/), CVPRF'26). Prior to my PhD, I have also worked on fundamental problems in computer vision such as efficient image classification, object detection, action recognition and localization.
 <!-- My recent work is an efficient diffusion model framework ([link](https://deepaksridhar.github.io/factorgraphdiffusion.github.io/)) that offers high prompt compliance, controllability, modularity, editing and applicability to multimodal content generation (video, audio and 3D), understanding and editing. Previously, I have worked on some fundamental vision problems such as efficient classification and detection in images and videos. -->
 
-Outside of Research, I love to go on hiking and exploring the nature. I also love to participate in outdoor adventures and built [Cadence]({{ '/cadence/' | relative_url }}), an interactive travel companion for packed layovers, car-free transit trips, and weekend getaways.
+Outside of Research, I love to go on hiking and exploring the nature. I also love to participate in outdoor adventures. 
 
 Canadian Citizen, TN-eligible
 

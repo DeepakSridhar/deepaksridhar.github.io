@@ -203,7 +203,7 @@ kramdown:
       start_line: 1
 
 # Includes & excludes
-include: ['_pages', 'cadence']
+include: ['_pages']
 exclude:
   - bin
   - Gemfile
@@ -244,7 +244,7 @@ defaults:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ['robots.txt', 'cadence/**']
+  exclude: ['robots.txt']
   uglifier_args:
     harmony: true
 
